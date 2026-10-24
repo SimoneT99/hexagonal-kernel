@@ -46,15 +46,5 @@ enough for your use case.
 The main point of this architecture is to help bootstrap a cleanly separated and isolated
 module/system/application, especially useful in legacy systems or across separated teams.
 
-## Consuming this library
-
-```xml
-<dependency>
-    <groupId>io.github.simonet99</groupId>
-    <artifactId>hexagonal-kernel</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
-
-While this artifact is a `SNAPSHOT`, consumers must build and `mvn install` this project locally
-first so it is available in their local `~/.m2` repository.
+## AI Notice
+AI assistance was used to help write documentation and support development/operations tasks.
