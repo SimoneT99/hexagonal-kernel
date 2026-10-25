@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Simone Tomada
- * Developed privately for the betterment of software engineering.
+ * Developed privately for educational purposes.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
