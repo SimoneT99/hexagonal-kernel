@@ -15,6 +15,13 @@
         You can use this structure to separate business logic and the chosen domain architecture from legacy frameworks.
     </description>
 
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -68,16 +75,5 @@
             </plugin>
         </plugins>
     </build>
-
-    <distributionManagement>
-        <repository>
-            <id>central</id> <!-- IMPORTANTE: L'id deve coincidere con quello usato nella GitHub Action -->
-            <url>https://oss.sonatype.org/content/repositories/releases/</url> <!-- O l'URL corretto fornito da Sonatype per il tuo account -->
-        </repository>
-        <snapshotRepository>
-            <id>central</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
 
 </project>
