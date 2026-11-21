@@ -6,7 +6,7 @@
 
     <groupId>io.github.simonet99</groupId>
     <artifactId>hexagonal-kernel</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>hexagonal-kernel</name>
