@@ -21,6 +21,9 @@ package io.github.simonet99.ports.inbound;
  * Marker for an expected business failure returned by a handler.
  * Each feature should model its errors as a sealed hierarchy implementing this interface.
  * Unexpected failures are not errors: they are thrown.
+ *
+ * Note: these errors should be intended to model the broader application unintended behaviour,
+ *  and depending on the feature these could be different from the inner feature exeptions (i.e. domain errors).
  */
 public interface HandlerError {
 }
