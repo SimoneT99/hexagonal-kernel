@@ -18,6 +18,8 @@
 package io.github.simonet99.ports.inbound;
 
 import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * Outcome of a handler: either {@link Ok} with an output or {@link Err} with an expected failure.
@@ -93,5 +95,33 @@ public sealed interface HandlerResult<R, E extends HandlerError> permits Handler
      */
     default boolean isErr() {
         return this instanceof Err;
+    }
+
+     /**
+     * Collapses this result into a single value: applies {@code onOk} to the output or {@code onErr}
+     * to the error. This is the way for callers (controllers, tests) to inspect a result.
+     */
+    default <T> T fold(Function<? super R, ? extends T> onOk, Function<? super E, ? extends T> onErr) {
+        Objects.requireNonNull(onOk, "onOk");
+        Objects.requireNonNull(onErr, "onErr");
+        if (this instanceof Ok<R, E> ok) {
+            return onOk.apply(ok.value());
+        }
+        return onErr.apply(((Err<R, E>) this).error());
+    }
+
+    /**
+     * Manual access to the output: present only if this is an {@link Ok}.
+     * Named differently from the {@code value()} accessor of {@link Ok}, which is not on this interface.
+     */
+    default Optional<R> getValue() {
+        return this instanceof Ok<R, E> ok ? Optional.of(ok.value()) : Optional.empty();
+    }
+
+    /**
+     * Manual access to the error: present only if this is an {@link Err}.
+     */
+    default Optional<E> getError() {
+        return this instanceof Err<R, E> err ? Optional.of(err.error()) : Optional.empty();
     }
 }
